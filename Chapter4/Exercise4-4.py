@@ -1,11 +1,21 @@
+
 import time
+# a) Month of year
+print("\nMonth of year: ", time.strftime("%B"))
+# b) Week number of year
+print("Week number of year: ", time.strftime("%W"))
+# c) Day of year
+print("Day of year: ", time.strftime("%j"))
+# d) Day of month
+print("Day of month : ", time.strftime("%d"))
+# e) Day of week
+print("Day of week: ", time.strftime("%A"))
+
 import locale
-
-locale.setlocale(locale.LC_ALL, 'nl_NL.UTF-8')
-
-current = time.localtime(time.time())
-
-month = time.strftime("%B", current)  #you can also use strtime without calculating the current time first
-weekno = time.strftime("%U", current)
-weekday = time.strftime("%A", current)
-print(month, weekno, current.tm_yday, current.tm_mday, weekday)
+locale.setlocale(locale.LC_ALL, 'nl_NL')
+print("\n[NL] Maand van jaar: ", time.strftime("%B"))
+print("[NL]Dag van week: ", time.strftime("%A"))
+locale.setlocale(locale.LC_ALL, 'es_ES')
+print("\n[ES] Year: ", time.strftime("%B"))
+print("[ES] Day of week: ", time.strftime("%A"))
+################################################################################

@@ -1,17 +1,14 @@
-def getDNAlibrary():
-    DNA = input("Enter DNA sequence: ")
-    dict = {"A": 0, "T": 0, "G": 0, "C": 0}
-    for i in DNA:
-        dict[i] += 1
+dna_seq = input("Enter DNA sequence: ")
 
-    return dict
+def get_base_counts(dna):
+    counts = {'A': 0, 'T': 0, 'G': 0, 'C': 0}
+    for base in dna:
+        counts[base] += 1
+    return counts
 
-def basefreq(dict):
-    new_dict = dict
-    total = sum(dict.values())
-    for i in dict.keys():
-        new_dict[i] = round(new_dict[i] / total, 2)
-    return new_dict
+def get_base_frequencies(dna):
+    counts = get_base_counts(dna)
+    return {base: count*1.0/len(dna) for base, count in counts.items()}
 
-dict = getDNAlibrary()
-print(basefreq(dict))
+print("\nCalculate base frequencies: ")
+print(get_base_frequencies(dna_seq))
